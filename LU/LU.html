@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Método LU - Optimización Planta Lechera (NB 33013:2023)</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <link rel="stylesheet" href="stylesLU.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>🧮 Método de Factorización LU</h1>
+      <p class="subtitle">
+        Optimización de Mezcla Láctea en Informática Industrial
+      </p>
+      <p class="subtitle">
+        Variables: x₁ (Pucarani), x₂ (Achacachi), x₃ (Jesús de Machaca) - Litros
+        de leche
+      </p>
+      <span class="norma">📋 NORMA NB 33013:2023</span>
+    </div>
+    <!-- NAVBAR -->
+    <nav>
+      <a href="../index.html" class="nav-brand">
+        <div class="nav-logo-ring">
+          <img
+            src="../imga.png"
+            alt="Logo"
+            onerror="
+              this.style.display = 'none';
+              this.parentElement.innerHTML = '🐄';
+            "
+          />
+        </div>
+        <div class="nav-title">
+          Industria Láctea
+          <span>NB 33013:2023</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">🏠 Inicio</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="dropdown-toggle">🧮 Métodos ▾</a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="../LU/LU.html" class="active-method"
+                >📐 Factorización LU</a
+              >
+            </li>
+            <li><a href="../JACOBI/JACOBI.html">🔄 Jacobi</a></li>
+            <li><a href="../GAUS/GAUSS.html">⚡ Gauss-Seidel</a></li>
+            <li><a href="../SOR/SOR.html">🚀 SOR</a></li>
+            <li>
+              <a href="../GRADIENTE/GRADIENTE.html">🎯 Gradiente Conjugado</a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="../index.html#comparacion">📊 Comparación</a></li>
+        <li>
+          <a href="../index.html#contacto" class="btn-nav">📋 Proyecto</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'caso1')">
+          🏭 Caso I: Escenario Estándar
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'caso2')">
+          ⚠️ Caso II: Contingencia Logística
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'caso3')">
+          🔬 Caso III: Ambigüedad de Datos
+        </button>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <!-- =====================================================
+             CASO I
+             ===================================================== -->
+      <div id="caso1" class="tab-content active">
+        <div class="context-box">
+          <h3>
+            <span class="icon">🏭</span> Contexto del Caso I: Escenario Estándar
+            (Normal)
+          </h3>
+          <p>
+            Es un día normal en la planta. Las rutas están despejadas, los
+            proveedores entregan lo acordado y los costos están bajo contrato.
+            El objetivo es
+            <strong
+              >cumplir el pedido de 10,000 litros al menor costo posible</strong
+            >, manteniendo el 3.4% de grasa requerido por la norma NB
+            33013:2023.
+          </p>
+        </div>
+
+        <div class="input-section">
+          <h3>⌨️ Ingreso de Datos por Teclado</h3>
+          <p style="margin-bottom: 1rem">
+            Modifique los coeficientes de la <strong>Matriz A</strong> y el
+            <strong>Vector B</strong>. Luego presione
+            <strong>"Calcular LU"</strong> para resolver el sistema.
+          </p>
+          <div class="input-grid">
+            <div class="matrix-input-box">
+              <h4>Matriz A (Coeficientes)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="a11_1" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a12_1" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a13_1" value="1" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a21_1" value="0.032" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a22_1" value="0.030" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a23_1" value="0.038" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a31_1" value="0.50" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a32_1" value="0.90" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a33_1" value="1.20" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+              "
+            >
+              ✖️
+            </div>
+            <div class="matrix-input-box">
+              <h4>Vector B (Términos Independientes)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="b1_1" value="10000" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b2_1" value="340" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b3_1" value="8000" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resolverCaso1()">
+              🔢 Calcular LU
+            </button>
+            <button class="btn btn-reset" onclick="resetCaso1()">
+              🔄 Restaurar Valores Originales
+            </button>
+          </div>
+          <div id="error1" class="error-msg"></div>
+        </div>
+
+        <div id="resultados1">
+          <h3>📊 Matrices del Sistema</h3>
+          <div class="matrices-container">
+            <div class="matrix-box">
+              <h4>Matriz de Coeficientes A</h4>
+              <div class="matrix-display" id="matrizA1"></div>
+            </div>
+            <div class="matrix-box">
+              <h4>Vector de Términos Independientes B</h4>
+              <div class="matrix-display" id="matrizB1"></div>
+            </div>
+          </div>
+          <div id="condicion1"></div>
+          <h3>🔢 Factorización LU (A = L·U)</h3>
+          <div class="lu-steps">
+            <div class="step-card">
+              <h4>Matriz L (Triangular Inferior)</h4>
+              <div class="matrix-small" id="matrizL1"></div>
+            </div>
+            <div class="step-card">
+              <h4>Matriz U (Triangular Superior)</h4>
+              <div class="matrix-small" id="matrizU1"></div>
+            </div>
+            <div class="step-card">
+              <h4>Matriz P (Permutación)</h4>
+              <div class="matrix-small" id="matrizP1"></div>
+            </div>
+          </div>
+          <div id="solucion1"></div>
+          <h3>📈 Gráfico 3D: Intersección de los Tres Planos</h3>
+          <div id="plot1" class="plot-container"></div>
+          <div id="verificacion1"></div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+             CASO II
+             ===================================================== -->
+      <div id="caso2" class="tab-content">
+        <div class="context-box">
+          <h3>
+            <span class="icon">⚠️</span> Contexto del Caso II: Contingencia
+            Logística (Bajo Estrés)
+          </h3>
+          <p>
+            Estamos ante una <strong>crisis operativa de doble impacto</strong>.
+            La planta debe procesar un pedido extraordinario que eleva la
+            demanda a <strong>15,000 litros</strong>. Simultáneamente,
+            enfrentamos escasez de combustible; los fletes suben drásticamente y
+            debemos gestionar un presupuesto de emergencia de
+            <strong>30,000 Bs</strong>.
+          </p>
+        </div>
+
+        <div
+          class="input-section"
+          style="background: #fef9e7; border-color: #f39c12"
+        >
+          <h3>⌨️ Ingreso de Datos por Teclado</h3>
+          <p style="margin-bottom: 1rem">
+            Modifique los coeficientes y presione
+            <strong>"Calcular LU"</strong> para resolver.
+          </p>
+          <div class="input-grid">
+            <div class="matrix-input-box">
+              <h4>Matriz A (Coeficientes)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="a11_2" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a12_2" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a13_2" value="1" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a21_2" value="0.035" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a22_2" value="0.032" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a23_2" value="0.040" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a31_2" value="1.50" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a32_2" value="2.00" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a33_2" value="3.50" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+              "
+            >
+              ✖️
+            </div>
+            <div class="matrix-input-box">
+              <h4>Vector B</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="b1_2" value="15000" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b2_2" value="510" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b3_2" value="30000" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resolverCaso2()">
+              🔢 Calcular LU
+            </button>
+            <button class="btn btn-reset" onclick="resetCaso2()">
+              🔄 Restaurar Valores Originales
+            </button>
+          </div>
+          <div id="error2" class="error-msg"></div>
+        </div>
+
+        <div id="resultados2">
+          <h3>📊 Matrices del Sistema</h3>
+          <div class="matrices-container">
+            <div class="matrix-box">
+              <h4>Matriz A</h4>
+              <div class="matrix-display" id="matrizA2"></div>
+            </div>
+            <div class="matrix-box">
+              <h4>Vector B</h4>
+              <div class="matrix-display" id="matrizB2"></div>
+            </div>
+          </div>
+          <div id="condicion2"></div>
+          <h3>🔢 Factorización LU</h3>
+          <div class="lu-steps">
+            <div class="step-card">
+              <h4>Matriz L</h4>
+              <div class="matrix-small" id="matrizL2"></div>
+            </div>
+            <div class="step-card">
+              <h4>Matriz U</h4>
+              <div class="matrix-small" id="matrizU2"></div>
+            </div>
+            <div class="step-card">
+              <h4>Matriz P</h4>
+              <div class="matrix-small" id="matrizP2"></div>
+            </div>
+          </div>
+          <div id="solucion2"></div>
+          <h3>📈 Gráfico 3D: Intersección bajo Condiciones de Estrés</h3>
+          <div id="plot2" class="plot-container"></div>
+          <div id="verificacion2"></div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+             CASO III
+             ===================================================== -->
+      <div id="caso3" class="tab-content">
+        <div
+          class="context-box"
+          style="background: #fdedec; border-left-color: #e74c3c"
+        >
+          <h3>
+            <span class="icon">🔬</span> Contexto del Caso III: Ambigüedad de
+            Datos (Mal Condicionado)
+          </h3>
+          <p>
+            Escenario <strong>crítico para el control de datos</strong>. Los
+            parámetros de calidad y costos de los tres municipios
+            <strong>convergen, volviéndose casi idénticos</strong>. Esto genera
+            <strong>inestabilidad numérica</strong>: cualquier error mínimo de
+            redondeo en el laboratorio de grasa podría arrojar resultados
+            físicamente imposibles.
+          </p>
+        </div>
+
+        <div
+          class="input-section"
+          style="background: #fdedec; border-color: #e74c3c"
+        >
+          <h3>⌨️ Ingreso de Datos por Teclado</h3>
+          <p style="margin-bottom: 1rem">
+            Pruebe a modificar ligeramente un coeficiente y observe cómo la
+            solución se dispara.
+          </p>
+          <div class="input-grid">
+            <div class="matrix-input-box">
+              <h4>Matriz A (Casi singular)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="a11_3" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a12_3" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a13_3" value="1" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a21_3" value="0.0340" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a22_3" value="0.0341" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a23_3" value="0.0339" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a31_3" value="0.500" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a32_3" value="0.499" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a33_3" value="0.501" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+              "
+            >
+              ✖️
+            </div>
+            <div class="matrix-input-box">
+              <h4>Vector B</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="b1_3" value="10000" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b2_3" value="340" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b3_3" value="5000" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resolverCaso3()">
+              🔢 Calcular LU
+            </button>
+            <button class="btn btn-reset" onclick="resetCaso3()">
+              🔄 Restaurar Valores Originales
+            </button>
+            <button class="btn btn-danger" onclick="perturbarCaso3()">
+              💥 Perturbar B (+0.05 Bs)
+            </button>
+          </div>
+          <div id="error3" class="error-msg"></div>
+        </div>
+
+        <div id="resultados3">
+          <h3>📊 Matrices del Sistema</h3>
+          <div class="matrices-container">
+            <div class="matrix-box" style="border-color: #e74c3c">
+              <h4>Matriz A</h4>
+              <div class="matrix-display" id="matrizA3"></div>
+            </div>
+            <div class="matrix-box" style="border-color: #e74c3c">
+              <h4>Vector B</h4>
+              <div class="matrix-display" id="matrizB3"></div>
+            </div>
+          </div>
+          <div id="condicion3"></div>
+          <h3>🔢 Factorización LU</h3>
+          <div class="lu-steps">
+            <div class="step-card">
+              <h4>Matriz L</h4>
+              <div class="matrix-small" id="matrizL3"></div>
+            </div>
+            <div class="step-card">
+              <h4>Matriz U</h4>
+              <div class="matrix-small" id="matrizU3"></div>
+            </div>
+            <div class="step-card">
+              <h4>Matriz P</h4>
+              <div class="matrix-small" id="matrizP3"></div>
+            </div>
+          </div>
+          <div id="solucion3"></div>
+          <h3>📈 Gráfico 3D: Planos Casi Paralelos</h3>
+          <div id="plot3" class="plot-container"></div>
+          <div id="verificacion3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>
+        🧮 Proyecto Académico - Métodos Numéricos | Factorización LU en
+        Informática Industrial
+      </p>
+      <p>Norma NB 33013:2023 | Planta Procesadora de Leche | Abril 2026</p>
+    </div>
+
+    <script src="scriptLU.js"></script>
+  </body>
+</html>

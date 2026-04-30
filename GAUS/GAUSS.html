@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Método de Gauss-Seidel - Suministro Especializado (NB 33013:2023)
+    </title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="styles_gauss.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>⚡ Método Iterativo de Gauss-Seidel</h1>
+      <p class="subtitle">
+        Estrategia de Suministro Especializado - Planta Procesadora de Leche
+      </p>
+      <p class="subtitle">
+        Variables: x₁ (Pucarani), x₂ (Achacachi), x₃ (Jesús de Machaca) - Litros
+        de leche
+      </p>
+      <span class="norma">📋 NORMA NB 33013:2023</span>
+    </div>
+
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'caso1')">
+          🏭 Caso I: Escenario Estándar
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'caso2')">
+          🚛 Caso II: Pedido Masivo de Emergencia
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'caso3')">
+          🔬 Caso III: La Similitud
+        </button>
+      </div>
+    </div>
+    <!-- NAVBAR -->
+    <nav>
+      <a href="../index.html" class="nav-brand">
+        <div class="nav-logo-ring">
+          <img
+            src="../imga.png"
+            alt="Logo"
+            onerror="
+              this.style.display = 'none';
+              this.parentElement.innerHTML = '🐄';
+            "
+          />
+        </div>
+        <div class="nav-title">
+          Industria Láctea
+          <span>NB 33013:2023</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">🏠 Inicio</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="dropdown-toggle">🧮 Métodos ▾</a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="../LU/LU.html" class="active-method"
+                >📐 Factorización LU</a
+              >
+            </li>
+            <li><a href="../JACOBI/JACOBI.html">🔄 Jacobi</a></li>
+            <li><a href="../GAUS/GAUSS.html">⚡ Gauss-Seidel</a></li>
+            <li><a href="../SOR/SOR.html">🚀 SOR</a></li>
+            <li>
+              <a href="../GRADIENTE/GRADIENTE.html">🎯 Gradiente Conjugado</a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="../index.html#comparacion">📊 Comparación</a></li>
+        <li>
+          <a href="../index.html#contacto" class="btn-nav">📋 Proyecto</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="content-wrapper">
+      <!-- =====================================================
+      CASO I: ESCENARIO ESTÁNDAR (NORMAL)
+      ===================================================== -->
+      <div id="caso1" class="tab-content active">
+        <div class="context-box">
+          <h3>
+            <span class="icon">🏭</span> Contexto del Caso I: Escenario Estándar
+            (Normal)
+          </h3>
+          <p>
+            Se modela un día de <strong>estabilidad operativa</strong> donde la
+            planta organiza a sus proveedores por
+            <strong>"especialidad" nutricional</strong>. Esto facilita el
+            control automatizado y asegura la
+            <strong>Dominancia Diagonal</strong>, requisito matemático para que
+            los métodos de Jacobi y Gauss-Seidel converjan rápidamente.
+          </p>
+          <ul style="margin-top: 0.8rem; padding-left: 1.5rem">
+            <li>
+              <strong>Pucarani (x₁):</strong> Líder en Volumen — coeficiente 10,
+              ajustes finos de los demás
+            </li>
+            <li>
+              <strong>Achacachi (x₂):</strong> Líder en Grasa — 400 kg de grasa
+              escalados ×100
+            </li>
+            <li>
+              <strong>J. de Machaca (x₃):</strong> Líder en Sólidos No Grasos —
+              500 kg sólidos escalados ×100
+            </li>
+          </ul>
+          <p style="margin-top: 0.8rem; color: #1e8449">
+            ✅ <strong>Matriz DIAGONALMENTE DOMINANTE:</strong> Gauss-Seidel
+            converge <strong>más rápido que Jacobi</strong>.
+          </p>
+        </div>
+
+        <div class="input-section">
+          <h3>⌨️ Parámetros del Método de Gauss-Seidel</h3>
+          <p style="margin-bottom: 1rem">
+            Ingrese los coeficientes y presione
+            <strong>"Ejecutar Gauss-Seidel"</strong>.
+          </p>
+          <div class="input-grid">
+            <div class="matrix-input-box">
+              <h4>Matriz A (Coeficientes)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="a11_1" value="10" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a12_1" value="2" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a13_1" value="1" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a21_1" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a22_1" value="10" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a23_1" value="1" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a31_1" value="2" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a32_1" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a33_1" value="12" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+              "
+            >
+              ✖️
+            </div>
+            <div class="matrix-input-box">
+              <h4>Vector B (Términos Independientes)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="b1_1" value="60000" step="any" />
+                  </td>
+                  <td><small>Volumen (L)</small></td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b2_1" value="40000" step="any" />
+                  </td>
+                  <td><small>Grasa (kg ×100)</small></td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b3_1" value="50000" step="any" />
+                  </td>
+                  <td><small>Sólidos (kg ×100)</small></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="params-grid">
+            <div class="param-box">
+              <label><strong>Vector Inicial X₀:</strong></label>
+              <div style="display: flex; gap: 0.5rem">
+                <input
+                  type="number"
+                  id="x01_1"
+                  value="0"
+                  step="any"
+                  placeholder="x₁⁽⁰⁾"
+                />
+                <input
+                  type="number"
+                  id="x02_1"
+                  value="0"
+                  step="any"
+                  placeholder="x₂⁽⁰⁾"
+                />
+                <input
+                  type="number"
+                  id="x03_1"
+                  value="0"
+                  step="any"
+                  placeholder="x₃⁽⁰⁾"
+                />
+              </div>
+            </div>
+            <div class="param-box">
+              <label><strong>Tolerancia:</strong></label>
+              <input
+                type="number"
+                id="tol_1"
+                value="1e-6"
+                step="any"
+                style="width: 120px"
+              />
+            </div>
+            <div class="param-box">
+              <label><strong>Máx. Iteraciones:</strong></label>
+              <input
+                type="number"
+                id="maxIter_1"
+                value="100"
+                step="1"
+                style="width: 100px"
+              />
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resolverCaso1()">
+              ⚡ Ejecutar Gauss-Seidel
+            </button>
+            <button class="btn btn-reset" onclick="resetCaso1()">
+              🔙 Restaurar Originales
+            </button>
+          </div>
+          <div id="error1" class="error-msg"></div>
+        </div>
+
+        <div id="resultados1">
+          <h3>📊 Sistema de Ecuaciones</h3>
+          <div class="matrices-container">
+            <div class="matrix-box">
+              <h4>Matriz A</h4>
+              <div class="matrix-display" id="matrizA1"></div>
+            </div>
+            <div class="matrix-box">
+              <h4>Vector B</h4>
+              <div class="matrix-display" id="matrizB1"></div>
+            </div>
+          </div>
+          <h3>⚡ Fórmulas de Gauss-Seidel</h3>
+          <div class="gauss-equations" id="gaussEquations1"></div>
+          <div id="condicion1"></div>
+          <div id="solucion1"></div>
+          <h3>📈 Gráfico de Convergencia</h3>
+          <div id="plotConv1" class="plot-container"></div>
+          <h3>📋 Tabla de Iteraciones</h3>
+          <div class="iteration-table-container">
+            <table class="iteration-table">
+              <thead>
+                <tr>
+                  <th>k</th>
+                  <th>x₁ (Pucarani)</th>
+                  <th>x₂ (Achacachi)</th>
+                  <th>x₃ (J. Machaca)</th>
+                  <th>||ΔX||∞</th>
+                </tr>
+              </thead>
+              <tbody id="iterBody1"></tbody>
+            </table>
+          </div>
+          <div id="verificacion1"></div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+      CASO II: PEDIDO MASIVO DE EMERGENCIA
+      ===================================================== -->
+      <div id="caso2" class="tab-content">
+        <div
+          class="context-box"
+          style="background: #fef9e7; border-left-color: #f39c12"
+        >
+          <h3>
+            <span class="icon">🚛</span> Contexto del Caso II: Pedido Masivo de
+            Emergencia
+          </h3>
+          <p>
+            La Empresa gana la licitación del
+            <strong>Desayuno Escolar de todo El Alto y La Paz</strong>. Ahora
+            procesamos <strong>500,000 litros diarios</strong>. Los coeficientes
+            aumentan su magnitud para reflejar una intensidad de uso de
+            maquinaria y presión de tiempo superior.
+          </p>
+          <p style="margin-top: 0.8rem; color: #b7950b">
+            ⚠️ <strong>Alta demanda:</strong> Gauss-Seidel maneja mejor las
+            magnitudes grandes que Jacobi.
+          </p>
+        </div>
+
+        <div
+          class="input-section"
+          style="background: #fef9e7; border-color: #f39c12"
+        >
+          <h3>⌨️ Parámetros del Método de Gauss-Seidel</h3>
+          <p style="margin-bottom: 1rem">
+            Números gigantes, convergencia optimizada.
+          </p>
+          <div class="input-grid">
+            <div class="matrix-input-box">
+              <h4>Matriz A</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="a11_2" value="50" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a12_2" value="10" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a13_2" value="5" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a21_2" value="10" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a22_2" value="60" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a23_2" value="10" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a31_2" value="5" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a32_2" value="5" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a33_2" value="100" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+              "
+            >
+              ✖️
+            </div>
+            <div class="matrix-input-box">
+              <h4>Vector B</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="b1_2" value="500000" step="any" />
+                  </td>
+                  <td><small>Volumen (L)</small></td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b2_2" value="300000" step="any" />
+                  </td>
+                  <td><small>Grasa (kg ×100)</small></td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b3_2" value="400000" step="any" />
+                  </td>
+                  <td><small>Sólidos (kg ×100)</small></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="params-grid">
+            <div class="param-box">
+              <label><strong>X₀:</strong></label>
+              <div style="display: flex; gap: 0.5rem">
+                <input type="number" id="x01_2" value="0" step="any" />
+                <input type="number" id="x02_2" value="0" step="any" />
+                <input type="number" id="x03_2" value="0" step="any" />
+              </div>
+            </div>
+            <div class="param-box">
+              <label><strong>Tol:</strong></label>
+              <input
+                type="number"
+                id="tol_2"
+                value="1e-6"
+                step="any"
+                style="width: 120px"
+              />
+            </div>
+            <div class="param-box">
+              <label><strong>Máx Iter:</strong></label>
+              <input
+                type="number"
+                id="maxIter_2"
+                value="150"
+                step="1"
+                style="width: 100px"
+              />
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resolverCaso2()">
+              ⚡ Ejecutar Gauss-Seidel
+            </button>
+            <button class="btn btn-reset" onclick="resetCaso2()">
+              🔙 Restaurar
+            </button>
+          </div>
+          <div id="error2" class="error-msg"></div>
+        </div>
+
+        <div id="resultados2">
+          <h3>📊 Sistema de Ecuaciones</h3>
+          <div class="matrices-container">
+            <div class="matrix-box">
+              <h4>Matriz A</h4>
+              <div class="matrix-display" id="matrizA2"></div>
+            </div>
+            <div class="matrix-box">
+              <h4>Vector B</h4>
+              <div class="matrix-display" id="matrizB2"></div>
+            </div>
+          </div>
+          <h3>⚡ Fórmulas de Gauss-Seidel</h3>
+          <div class="gauss-equations" id="gaussEquations2"></div>
+          <div id="condicion2"></div>
+          <div id="solucion2"></div>
+          <h3>📈 Gráfico de Convergencia</h3>
+          <div id="plotConv2" class="plot-container"></div>
+          <h3>📋 Tabla de Iteraciones</h3>
+          <div class="iteration-table-container">
+            <table class="iteration-table">
+              <thead>
+                <tr>
+                  <th>k</th>
+                  <th>x₁</th>
+                  <th>x₂</th>
+                  <th>x₃</th>
+                  <th>||ΔX||∞</th>
+                </tr>
+              </thead>
+              <tbody id="iterBody2"></tbody>
+            </table>
+          </div>
+          <div id="verificacion2"></div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+      CASO III: LA SIMILITUD
+      ===================================================== -->
+      <div id="caso3" class="tab-content">
+        <div
+          class="context-box"
+          style="background: #fdedec; border-left-color: #e74c3c"
+        >
+          <h3>
+            <span class="icon">🔬</span> Contexto del Caso III: La Similitud
+          </h3>
+          <p>
+            Es el <strong>peor día de la planta</strong>. Por un cambio en el
+            clima o el forraje, la leche de Pucarani, Achacachi y Machaca se ha
+            vuelto <strong>idéntica</strong>. Todos traen 3.4% de grasa y 8.2%
+            de sólidos. La matriz se vuelve <strong>casi singular</strong>.
+          </p>
+          <p style="margin-top: 0.8rem; color: #c0392b">
+            🚨 <strong>Advertencia:</strong> Gauss-Seidel
+            <strong>tampoco convergerá</strong> en este caso. La matriz no es
+            diagonalmente dominante y κ(A) es enorme.
+          </p>
+        </div>
+
+        <div
+          class="input-section"
+          style="background: #fdedec; border-color: #e74c3c"
+        >
+          <h3>⌨️ Parámetros del Método de Gauss-Seidel</h3>
+          <p style="margin-bottom: 1rem">
+            Observe cómo el método DIVERGE o se estanca.
+          </p>
+          <div class="input-grid">
+            <div class="matrix-input-box">
+              <h4>Matriz A (Casi singular)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="a11_3" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a12_3" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a13_3" value="1" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a21_3" value="3.40" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a22_3" value="3.39" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a23_3" value="3.39" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a31_3" value="8.20" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a32_3" value="8.21" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a33_3" value="8.19" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+              "
+            >
+              ✖️
+            </div>
+            <div class="matrix-input-box">
+              <h4>Vector B</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="b1_3" value="10000" step="any" />
+                  </td>
+                  <td><small>Volumen (L)</small></td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b2_3" value="34000" step="any" />
+                  </td>
+                  <td><small>Grasa (kg ×100)</small></td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b3_3" value="82000" step="any" />
+                  </td>
+                  <td><small>Sólidos (kg ×100)</small></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="params-grid">
+            <div class="param-box">
+              <label><strong>X₀:</strong></label>
+              <div style="display: flex; gap: 0.5rem">
+                <input type="number" id="x01_3" value="1000" step="any" />
+                <input type="number" id="x02_3" value="2000" step="any" />
+                <input type="number" id="x03_3" value="3000" step="any" />
+              </div>
+            </div>
+            <div class="param-box">
+              <label><strong>Tol:</strong></label>
+              <input
+                type="number"
+                id="tol_3"
+                value="1e-6"
+                step="any"
+                style="width: 120px"
+              />
+            </div>
+            <div class="param-box">
+              <label><strong>Máx Iter:</strong></label>
+              <input
+                type="number"
+                id="maxIter_3"
+                value="200"
+                step="1"
+                style="width: 100px"
+              />
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resolverCaso3()">
+              ⚡ Ejecutar Gauss-Seidel
+            </button>
+            <button class="btn btn-reset" onclick="resetCaso3()">
+              🔙 Restaurar
+            </button>
+          </div>
+          <div id="error3" class="error-msg"></div>
+        </div>
+
+        <div id="resultados3">
+          <h3>📊 Sistema de Ecuaciones</h3>
+          <div class="matrices-container">
+            <div class="matrix-box" style="border-color: #e74c3c">
+              <h4>Matriz A</h4>
+              <div class="matrix-display" id="matrizA3"></div>
+            </div>
+            <div class="matrix-box" style="border-color: #e74c3c">
+              <h4>Vector B</h4>
+              <div class="matrix-display" id="matrizB3"></div>
+            </div>
+          </div>
+          <h3>⚡ Fórmulas de Gauss-Seidel</h3>
+          <div class="gauss-equations" id="gaussEquations3"></div>
+          <div id="condicion3"></div>
+          <div id="solucion3"></div>
+          <h3>📈 Gráfico de Divergencia</h3>
+          <div id="plotConv3" class="plot-container"></div>
+          <h3>📋 Tabla de Iteraciones</h3>
+          <div class="iteration-table-container">
+            <table class="iteration-table">
+              <thead>
+                <tr>
+                  <th>k</th>
+                  <th>x₁</th>
+                  <th>x₂</th>
+                  <th>x₃</th>
+                  <th>||ΔX||∞</th>
+                </tr>
+              </thead>
+              <tbody id="iterBody3"></tbody>
+            </table>
+          </div>
+          <div id="verificacion3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>
+        ⚡ Proyecto Académico - Métodos Numéricos | Método de Gauss-Seidel |
+        Informática Industrial
+      </p>
+      <p>Norma NB 33013:2023 | Planta Procesadora de Leche | Abril 2026</p>
+    </div>
+
+    <script src="script_gauss.js"></script>
+  </body>
+</html>

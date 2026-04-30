@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Industria Láctea - Métodos Numéricos | NB 33013:2023</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <a href="#" class="nav-brand">
+        <div class="nav-logo-ring">
+          <img
+            src="imga.png"
+            alt="Logo Industria Láctea"
+            onerror="
+              this.style.display = 'none';
+              this.parentElement.innerHTML = '🐄';
+            "
+          />
+        </div>
+        <div class="nav-title">
+          Industria Láctea
+          <span>Norma NB 33013:2023</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#metodos">Métodos</a></li>
+        <li><a href="#definiciones">Definiciones</a></li>
+        <li><a href="#comparacion">Comparación</a></li>
+        <li><a href="#contacto" class="btn-nav">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-shimmer-bar"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-badge">🧮 Métodos Numéricos Aplicados</div>
+          <h1 class="hero-title">
+            Optimización de<br />
+            <span class="highlight">Mezcla Láctea</span><br />
+            con métodos iterativos
+          </h1>
+          <p class="hero-desc">
+            El modelo resuelve el balance de masa para estandarizar leche cruda
+            de los municipios de
+            <strong>Pucarani, Achacachi y Jesús de Machaca</strong>, asegurando
+            el cumplimiento de la NB 33013 (mínimo 3.0% de materia grasa y 8.2%
+            de SNG).
+          </p>
+          <div class="hero-buttons">
+            <a href="#metodos" class="btn-primary">🧮 Explorar Métodos</a>
+            <a href="#comparacion" class="btn-secondary"
+              >📊 Ver Comparación →</a
+            >
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-cow-wrapper">
+            <div class="hero-cow-ring-outer"></div>
+            <div class="hero-cow-glow"></div>
+            <div class="hero-cow-img">
+              <img
+                src="imga.png"
+                alt="Vaquita"
+                onerror="
+                  this.style.display = 'none';
+                  this.parentElement.innerHTML = '🐄';
+                "
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE MÉTODOS -->
+    <section class="methods-section" id="metodos">
+      <div class="section-header reveal">
+        <div class="section-tag">Métodos Numéricos Implementados</div>
+        <h2 class="section-title">5 Algoritmos de Resolución</h2>
+        <p class="section-desc">
+          Seleccione un método para acceder a su página interactiva con entrada
+          de datos por teclado, visualización de convergencia, gráficos 3D y
+          tablas de iteraciones.
+        </p>
+      </div>
+
+      <div class="methods-grid">
+        <!-- LU -->
+        <a
+          href="LU/LU.html"
+          class="method-card card-lu reveal reveal-delay-1"
+          target="_blank"
+        >
+          <div class="method-icon-big icon-lu">📐</div>
+          <div class="method-type type-direct">Método Directo</div>
+          <h3>Factorización LU</h3>
+          <p>
+            Descompone A = L·U con pivoteo parcial. Resuelve en un solo paso
+            computacional. Ideal para procesos estáticos con datos precisos.
+          </p>
+          <div class="method-features">
+            <span class="method-tag tag-green">Exacto</span>
+            <span class="method-tag tag-blue">1 iteración</span>
+            <span class="method-tag tag-green">3 Planos 3D</span>
+          </div>
+          <span class="method-btn btn-lu">📐 Abrir LU →</span>
+        </a>
+
+        <!-- Jacobi -->
+        <a
+          href="JACOBI/JACOBI.html"
+          class="method-card card-jacobi reveal reveal-delay-2"
+          target="_blank"
+        >
+          <div class="method-icon-big icon-jacobi">🔄</div>
+          <div class="method-type type-iterative">Método Iterativo Clásico</div>
+          <h3>Jacobi</h3>
+          <p>
+            Actualiza todas las variables al final de cada ciclo. En la
+            industria, es el método con mayor carga de memoria al no usar
+            información en tiempo real.
+          </p>
+          <div class="method-features">
+            <span class="method-tag tag-purple">18 iter (Ideal)</span>
+            <span class="method-tag tag-purple">17 iter (Estrés)</span>
+            <span class="method-tag tag-red">No converge (Mal C.)</span>
+          </div>
+          <span class="method-btn btn-jacobi">🔄 Abrir Jacobi →</span>
+        </a>
+
+        <!-- Gauss-Seidel -->
+        <a
+          href="GAUS/GAUSS.html"
+          class="method-card card-gauss reveal reveal-delay-3"
+          target="_blank"
+        >
+          <div class="method-icon-big icon-gauss">⚡</div>
+          <div class="method-type type-iterative">Método Iterativo Clásico</div>
+          <h3>Gauss-Seidel</h3>
+          <p>
+            Usa los datos recién calculados de forma inmediata. Es el estándar
+            para controles de mezcla de rutina bajo la norma NB 33013.
+          </p>
+          <div class="method-features">
+            <span class="method-tag tag-green">10 iter (Ideal)</span>
+            <span class="method-tag tag-green">9 iter (Estrés)</span>
+            <span class="method-tag tag-red">No converge (Mal C.)</span>
+          </div>
+          <span class="method-btn btn-gauss">⚡ Abrir Gauss-Seidel →</span>
+        </a>
+
+        <!-- SOR -->
+        <a
+          href="SOR/SOR.html"
+          class="method-card card-sor reveal reveal-delay-4"
+          target="_blank"
+        >
+          <div class="method-icon-big icon-sor">🚀</div>
+          <div class="method-type type-advanced">Método Avanzado</div>
+          <h3>SOR (Sobrerrelajación)</h3>
+          <p>
+            Versión acelerada de Gauss-Seidel con factor ω. Vital para optimizar
+            el tiempo de respuesta en software de control de grandes volúmenes.
+          </p>
+          <div class="method-features">
+            <span class="method-tag tag-green">10 iter (ω=1.024)</span>
+            <span class="method-tag tag-green">9 iter (ω=1.029)</span>
+            <span class="method-tag tag-red">No converge (Mal C.)</span>
+          </div>
+          <span class="method-btn btn-sor">🚀 Abrir SOR →</span>
+        </a>
+
+        <!-- Gradiente Conjugado -->
+        <a
+          href="GRADIENTE/GRADIENTE.html"
+          class="method-card card-cg reveal reveal-delay-4"
+          target="_blank"
+        >
+          <div class="method-icon-big icon-cg">🎯</div>
+          <div class="method-type type-advanced">
+            Método Avanzado (Suñagua, 2020)
+          </div>
+          <h3>Gradiente Conjugado Precondicionado</h3>
+          <p>
+            Algoritmo de optimización que minimiza el error cuadrático usando un
+            precondicionador. Garantiza producción incluso ante fallas de
+            laboratorio o leches idénticas.
+          </p>
+          <div class="method-features">
+            <span class="method-tag tag-green">3 iter (Todos)</span>
+            <span class="method-tag tag-blue">Precond. Jacobi</span>
+            <span class="method-tag tag-green">¡Resuelve Caso III!</span>
+          </div>
+          <span class="method-btn btn-cg">🎯 Abrir GC →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- DEFINICIONES EN INFORMÁTICA INDUSTRIAL -->
+    <section class="definitions-section" id="definiciones">
+      <div class="section-header reveal">
+        <div class="section-tag">Informática Industrial</div>
+        <h2 class="section-title">Definiciones y Contexto</h2>
+        <p class="section-desc">
+          Interpretación de cada método en el contexto de la planta procesadora
+          de leche y el cumplimiento de la norma NB 33013:2023.
+        </p>
+      </div>
+
+      <div class="definitions-grid">
+        <div class="definition-card reveal reveal-delay-1">
+          <div class="def-icon">📐</div>
+          <h3>Factorización LU</h3>
+          <p>
+            <strong>Método directo</strong> que descompone la matriz para hallar
+            la solución en un solo paso computacional. Es ideal para
+            <strong>procesos estáticos con datos precisos</strong>. En la
+            planta, se usa cuando los parámetros de los proveedores son estables
+            y conocidos.
+          </p>
+        </div>
+
+        <div class="definition-card reveal reveal-delay-1">
+          <div class="def-icon">🔄</div>
+          <h3>Método de Jacobi</h3>
+          <p>
+            <strong>Algoritmo iterativo</strong> que actualiza todas las
+            variables al final de cada ciclo. En la industria, es el método con
+            <strong>mayor carga de memoria</strong> al no usar información en
+            tiempo real. Útil para sistemas paralelizables.
+          </p>
+        </div>
+
+        <div class="definition-card reveal reveal-delay-2">
+          <div class="def-icon">⚡</div>
+          <h3>Método de Gauss-Seidel</h3>
+          <p>
+            Evolución de Jacobi que
+            <strong>usa los datos recién calculados de forma inmediata</strong>
+            para procesar la siguiente variable. Es el
+            <strong>estándar para controles de mezcla de rutina</strong> bajo la
+            norma NB 33013.
+          </p>
+        </div>
+
+        <div class="definition-card reveal reveal-delay-2">
+          <div class="def-icon">🚀</div>
+          <h3>Método SOR</h3>
+          <p>
+            Versión acelerada de Gauss-Seidel que usa un
+            <strong>factor ω para "empujar" la solución</strong> hacia la meta.
+            Es vital para <strong>optimizar el tiempo de respuesta</strong> en
+            software de control de grandes volúmenes de datos.
+          </p>
+        </div>
+
+        <div class="definition-card reveal reveal-delay-3">
+          <div class="def-icon">🎯</div>
+          <h3>Gradiente Conjugado Precondicionado (GCP)</h3>
+          <p>
+            Algoritmo de optimización que minimiza el error cuadrático usando un
+            <strong>"filtro" (precondicionador)</strong> para separar datos
+            similares. Es la <strong>herramienta de innovación</strong> de la
+            planta, garantizando la producción incluso ante fallas de
+            laboratorio o leches idénticas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA COMPARATIVA -->
+    <section class="comparison-section" id="comparacion">
+      <div class="section-header reveal">
+        <div class="section-tag" style="color: var(--yellow)">Comparativa</div>
+        <h2 class="section-title">Cuadro 1: Comparativa de Eficiencia</h2>
+        <p class="section-desc">
+          Tolerancia 10⁻⁶ | Comparación de iteraciones requeridas en cada
+          escenario.
+        </p>
+      </div>
+
+      <div class="comparison-table-wrapper reveal">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Método</th>
+              <th>Iter. (Ideal)</th>
+              <th>Iter. (Estrés)</th>
+              <th>Iter. (Mal C.)</th>
+              <th>Conv. (S/N)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="method-name">📐 Factorización LU</td>
+              <td>1 (Directo)</td>
+              <td>1 (Directo)</td>
+              <td>1 (Directo)*</td>
+              <td><span class="badge-conv">S (Todos)*</span></td>
+            </tr>
+            <tr>
+              <td class="method-name">🔄 Jacobi</td>
+              <td>18</td>
+              <td>17</td>
+              <td>No converge</td>
+              <td><span class="badge-noconv">S (I, E) / N (M)</span></td>
+            </tr>
+            <tr>
+              <td class="method-name">⚡ Gauss-Seidel</td>
+              <td>10</td>
+              <td>9</td>
+              <td>No converge</td>
+              <td><span class="badge-noconv">S (I, E) / N (M)</span></td>
+            </tr>
+            <tr>
+              <td class="method-name">🚀 SOR</td>
+              <td>10 (ω=1.024)</td>
+              <td>9 (ω=1.029)</td>
+              <td>No converge</td>
+              <td><span class="badge-noconv">S (I, E) / N (M)</span></td>
+            </tr>
+            <tr>
+              <td class="method-name">🎯 Grad. Conj. Prec.</td>
+              <td>3</td>
+              <td>3</td>
+              <td>3</td>
+              <td><span class="badge-conv">S (Todos)</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-notes">
+          <p>
+            * LU encuentra solución numérica en Caso III pero es
+            <strong>inestable</strong> (κ ≈ 10⁷).
+          </p>
+          <p>
+            El SOR, con los factores ω seleccionados, igualó el desempeño de
+            Gauss-Seidel, lo que indica que el sistema ya es altamente estable y
+            el beneficio de la aceleración es marginal en estos casos
+            específicos.
+          </p>
+          <p>
+            Solo el
+            <strong>Gradiente Conjugado Precondicionado (GCP)</strong> logra
+            resolver el caos del Caso III en apenas 3 pasos, consolidándose como
+            la solución de resiliencia industrial.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERPRETACIÓN DE ESCENARIOS -->
+    <section
+      class="methods-section"
+      id="escenarios"
+      style="background: var(--white)"
+    >
+      <div class="section-header reveal">
+        <div class="section-tag">Análisis de Resultados</div>
+        <h2 class="section-title">Interpretación de los 3 Escenarios</h2>
+        <p class="section-desc">
+          Contexto industrial y biológico del modelo de balance de masa para
+          estandarizar leche cruda.
+        </p>
+      </div>
+
+      <div class="methods-grid">
+        <div class="scenario-card reveal reveal-delay-1">
+          <div class="scenario-icon">🏭</div>
+          <h3>Escenario Ideal</h3>
+          <h4>Suministro Especializado</h4>
+          <p>
+            Refleja una <strong>logística ordenada</strong> donde cada proveedor
+            domina un componente nutricional, generando
+            <strong>Dominancia Diagonal</strong> en la matriz. Matemáticamente,
+            esto permite que Jacobi y Gauss-Seidel converjan en 18 y 10
+            iteraciones respectivamente para alcanzar la precisión de 10⁻⁶.
+          </p>
+        </div>
+
+        <div class="scenario-card reveal reveal-delay-2">
+          <div class="scenario-icon">🚛</div>
+          <h3>Análisis Bajo Estrés</h3>
+          <h4>Pedido Masivo (500,000 L)</h4>
+          <p>
+            Simula una <strong>demanda extrema</strong> para el desayuno
+            escolar. Sorprendentemente, el escalamiento de los datos permitió
+            que los métodos iterativos mantuvieran o incluso mejoraran levemente
+            su eficiencia (Gauss-Seidel bajó a 9 iteraciones), demostrando que
+            el sistema es
+            <strong>robusto frente a grandes magnitudes físicas</strong>.
+          </p>
+        </div>
+
+        <div class="scenario-card reveal reveal-delay-3">
+          <div class="scenario-icon">🔬</div>
+          <h3>Caso Mal Condicionado</h3>
+          <h4>Ambigüedad de Datos</h4>
+          <p>
+            Representa el <strong>"peor día de la planta"</strong>, con leche
+            biológicamente idéntica (3.4% grasa y 8.2% sólidos) de todos los
+            proveedores. Esto crea <strong>hiperplanos casi paralelos</strong>,
+            haciendo que Jacobi, Seidel y SOR no converjan. Solo el
+            <strong>GCP logra resolver este caos en apenas 3 pasos</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contacto">
+      <div class="cta-box reveal">
+        <h2>📋 Proyecto Académico</h2>
+        <p>
+          <strong>Métodos Numéricos - Abril 2026</strong><br />
+          Carrera de Informática | Universidad<br />
+          Norma NB 33013:2023 | Planta Procesadora de Leche<br />
+          <small style="opacity: 0.7"
+            >Basado en: Suñagua, P. (2020). Método de Gradientes Conjugados
+            Precondicionado. Revista Boliviana de Matemática - UMSA.</small
+          >
+        </p>
+        <div
+          style="
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
+          <a href="#metodos" class="btn-primary">🧮 Ver Métodos</a>
+          <a href="#comparacion" class="btn-secondary">📊 Comparativa</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      © 2026 <span>Industria Láctea Bolivia</span> — Proyecto de Métodos
+      Numéricos — Hecho con ❤️
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

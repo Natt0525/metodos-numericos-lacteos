@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Gradiente Conjugado Precondicionado - Planta Lechera (NB 33013:2023)
+    </title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="styles_gradiente.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>🎯 Método de Gradientes Conjugados Precondicionado</h1>
+      <p class="subtitle">
+        Basado en Suñagua (2020) - Revista Boliviana de Matemática - UMSA
+      </p>
+      <p class="subtitle">
+        Algoritmo Mz con Precondicionador de Jacobi | Planta Procesadora de
+        Leche
+      </p>
+      <span class="norma">📋 NORMA NB 33013:2023</span>
+    </div>
+    <!-- NAVBAR -->
+    <nav>
+      <a href="../index.html" class="nav-brand">
+        <div class="nav-logo-ring">
+          <img
+            src="../imga.png"
+            alt="Logo"
+            onerror="
+              this.style.display = 'none';
+              this.parentElement.innerHTML = '🐄';
+            "
+          />
+        </div>
+        <div class="nav-title">
+          Industria Láctea
+          <span>NB 33013:2023</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">🏠 Inicio</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="dropdown-toggle">🧮 Métodos ▾</a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="../LU/LU.html" class="active-method"
+                >📐 Factorización LU</a
+              >
+            </li>
+            <li><a href="../JACOBI/JACOBI.html">🔄 Jacobi</a></li>
+            <li><a href="../GAUS/GAUSS.html">⚡ Gauss-Seidel</a></li>
+            <li><a href="../SOR/SOR.html">🚀 SOR</a></li>
+            <li>
+              <a href="../GRADIENTE/GRADIENTE.html">🎯 Gradiente Conjugado</a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="../index.html#comparacion">📊 Comparación</a></li>
+        <li>
+          <a href="../index.html#contacto" class="btn-nav">📋 Proyecto</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'caso1')">
+          🏭 Caso I: Escenario Estándar (SPD)
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'caso2')">
+          🚛 Caso II: Pedido Masivo (SPD)
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'caso3')">
+          🔬 Caso III: Mal Condicionado
+        </button>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <!-- =====================================================
+      CASO I: SISTEMA SPD BIEN CONDICIONADO
+      ===================================================== -->
+      <div id="caso1" class="tab-content active">
+        <div class="context-box">
+          <h3>
+            <span class="icon">🏭</span> Contexto del Caso I: Sistema Simétrico
+            Definido Positivo (SPD)
+          </h3>
+          <p>
+            Para aplicar el <strong>Gradiente Conjugado</strong>, la matriz A
+            debe ser <strong>Simétrica y Definida Positiva (SPD)</strong>.
+            Modelamos un sistema donde la matriz representa la
+            <strong>matriz de covarianza de nutrientes</strong> entre los tres
+            proveedores. Esto asegura que A sea SPD y el GC converja.
+          </p>
+          <p style="margin-top: 0.8rem; color: #1e8449">
+            ✅ <strong>κ(A) ≈ 4.4:</strong> Excelente condicionamiento. GC
+            converge en ≤ 3 iteraciones (teóricamente exacto en n=3).
+          </p>
+        </div>
+
+        <div class="input-section">
+          <h3>
+            ⌨️ Parámetros - Gradiente Conjugado Precondicionado (Algoritmo Mz)
+          </h3>
+          <p style="margin-bottom: 1rem">
+            <strong>Precondicionador:</strong> Jacobi (M = diag(A)). Basado en
+            Suñagua (2020), Algoritmo 2.
+          </p>
+          <div class="input-grid">
+            <div class="matrix-input-box">
+              <h4>Matriz A (Simétrica y Definida Positiva)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="a11_1" value="10" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a12_1" value="2" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a13_1" value="1" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a21_1" value="2" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a22_1" value="8" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a23_1" value="3" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a31_1" value="1" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a32_1" value="3" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a33_1" value="6" step="any" />
+                  </td>
+                </tr>
+              </table>
+              <small style="color: #1e8449"
+                >A = Aᵀ (simétrica) | Autovalores > 0 (definida positiva)</small
+              >
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+              "
+            >
+              ✖️
+            </div>
+            <div class="matrix-input-box">
+              <h4>Vector B</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="b1_1" value="60000" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b2_1" value="40000" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b3_1" value="50000" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="params-grid">
+            <div class="param-box">
+              <label><strong>X₀ inicial:</strong></label>
+              <div style="display: flex; gap: 0.5rem">
+                <input type="number" id="x01_1" value="0" step="any" />
+                <input type="number" id="x02_1" value="0" step="any" />
+                <input type="number" id="x03_1" value="0" step="any" />
+              </div>
+            </div>
+            <div class="param-box">
+              <label><strong>Tolerancia:</strong></label>
+              <input
+                type="number"
+                id="tol_1"
+                value="1e-10"
+                step="any"
+                style="width: 120px"
+              />
+            </div>
+            <div class="param-box">
+              <label><strong>Máx Iter:</strong></label>
+              <input
+                type="number"
+                id="maxIter_1"
+                value="50"
+                step="1"
+                style="width: 100px"
+              />
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resolverCaso1()">
+              🎯 Ejecutar GC Precondicionado
+            </button>
+            <button class="btn btn-reset" onclick="resetCaso1()">
+              🔙 Restaurar
+            </button>
+          </div>
+          <div id="error1" class="error-msg"></div>
+        </div>
+
+        <div id="resultados1">
+          <h3>📊 Sistema de Ecuaciones</h3>
+          <div class="matrices-container">
+            <div class="matrix-box">
+              <h4>Matriz A (SPD)</h4>
+              <div class="matrix-display" id="matrizA1"></div>
+            </div>
+            <div class="matrix-box">
+              <h4>Vector B</h4>
+              <div class="matrix-display" id="matrizB1"></div>
+            </div>
+          </div>
+          <div id="condicion1"></div>
+          <div id="solucion1"></div>
+          <h3>📈 Convergencia del Gradiente Conjugado</h3>
+          <div id="plotConv1" class="plot-container"></div>
+          <h3>📋 Historial de Iteraciones</h3>
+          <div class="iteration-table-container">
+            <table class="iteration-table">
+              <thead>
+                <tr>
+                  <th>k</th>
+                  <th>x₁</th>
+                  <th>x₂</th>
+                  <th>x₃</th>
+                  <th>||rₖ||₂</th>
+                  <th>αₖ</th>
+                  <th>βₖ</th>
+                </tr>
+              </thead>
+              <tbody id="iterBody1"></tbody>
+            </table>
+          </div>
+          <div id="verificacion1"></div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+      CASO II: SISTEMA SPD CON NÚMEROS GRANDES
+      ===================================================== -->
+      <div id="caso2" class="tab-content">
+        <div
+          class="context-box"
+          style="background: #fef9e7; border-left-color: #f39c12"
+        >
+          <h3>
+            <span class="icon">🚛</span> Contexto del Caso II: Pedido Masivo -
+            Sistema SPD
+          </h3>
+          <p>
+            Licitación del <strong>Desayuno Escolar</strong>. Sistema SPD con
+            magnitudes grandes. La matriz representa correlaciones nutricionales
+            a gran escala. El GC maneja bien sistemas grandes gracias a las
+            direcciones conjugadas.
+          </p>
+          <p style="margin-top: 0.8rem; color: #b7950b">
+            ⚠️ <strong>κ(A) ≈ 15:</strong> Moderado. GC converge en pocas
+            iteraciones.
+          </p>
+        </div>
+
+        <div
+          class="input-section"
+          style="background: #fef9e7; border-color: #f39c12"
+        >
+          <h3>⌨️ Parámetros - GC Precondicionado</h3>
+          <div class="input-grid">
+            <div class="matrix-input-box">
+              <h4>Matriz A (SPD)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="a11_2" value="50" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a12_2" value="10" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a13_2" value="5" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a21_2" value="10" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a22_2" value="40" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a23_2" value="8" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a31_2" value="5" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a32_2" value="8" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a33_2" value="30" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+              "
+            >
+              ✖️
+            </div>
+            <div class="matrix-input-box">
+              <h4>Vector B</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="b1_2" value="500000" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b2_2" value="300000" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b3_2" value="200000" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="params-grid">
+            <div class="param-box">
+              <label><strong>X₀:</strong></label>
+              <div style="display: flex; gap: 0.5rem">
+                <input type="number" id="x01_2" value="0" step="any" />
+                <input type="number" id="x02_2" value="0" step="any" />
+                <input type="number" id="x03_2" value="0" step="any" />
+              </div>
+            </div>
+            <div class="param-box">
+              <label><strong>Tol:</strong></label>
+              <input
+                type="number"
+                id="tol_2"
+                value="1e-10"
+                step="any"
+                style="width: 120px"
+              />
+            </div>
+            <div class="param-box">
+              <label><strong>Máx Iter:</strong></label>
+              <input
+                type="number"
+                id="maxIter_2"
+                value="50"
+                step="1"
+                style="width: 100px"
+              />
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resolverCaso2()">
+              🎯 Ejecutar GC
+            </button>
+            <button class="btn btn-reset" onclick="resetCaso2()">
+              🔙 Restaurar
+            </button>
+          </div>
+          <div id="error2" class="error-msg"></div>
+        </div>
+
+        <div id="resultados2">
+          <h3>📊 Sistema</h3>
+          <div class="matrices-container">
+            <div class="matrix-box">
+              <h4>Matriz A (SPD)</h4>
+              <div class="matrix-display" id="matrizA2"></div>
+            </div>
+            <div class="matrix-box">
+              <h4>Vector B</h4>
+              <div class="matrix-display" id="matrizB2"></div>
+            </div>
+          </div>
+          <div id="condicion2"></div>
+          <div id="solucion2"></div>
+          <h3>📈 Convergencia</h3>
+          <div id="plotConv2" class="plot-container"></div>
+          <h3>📋 Iteraciones</h3>
+          <div class="iteration-table-container">
+            <table class="iteration-table">
+              <thead>
+                <tr>
+                  <th>k</th>
+                  <th>x₁</th>
+                  <th>x₂</th>
+                  <th>x₃</th>
+                  <th>||rₖ||₂</th>
+                  <th>αₖ</th>
+                  <th>βₖ</th>
+                </tr>
+              </thead>
+              <tbody id="iterBody2"></tbody>
+            </table>
+          </div>
+          <div id="verificacion2"></div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+      CASO III: MAL CONDICIONADO (SIMILITUD)
+      ===================================================== -->
+      <div id="caso3" class="tab-content">
+        <div
+          class="context-box"
+          style="background: #fdedec; border-left-color: #e74c3c"
+        >
+          <h3>
+            <span class="icon">🔬</span> Contexto del Caso III: Matriz SPD Mal
+            Condicionada
+          </h3>
+          <p>
+            Sistema SPD pero con <strong>κ(A) extremadamente alto</strong>. El
+            GC sin precondicionador sufriría.
+            <strong>Con el precondicionador de Jacobi</strong>, mejoramos κ(A) y
+            el método puede converger, aunque requiere más iteraciones.
+          </p>
+          <p style="margin-top: 0.8rem; color: #c0392b">
+            🚨 <strong>κ(A) ≈ 10⁶:</strong> Sin precondicionador, GC es lento.
+            Con precondicionador de Jacobi, κ(M⁻¹A) mejora significativamente.
+          </p>
+        </div>
+
+        <div
+          class="input-section"
+          style="background: #fdedec; border-color: #e74c3c"
+        >
+          <h3>⌨️ GC Precondicionado - Caso Mal Condicionado</h3>
+          <div class="input-grid">
+            <div class="matrix-input-box">
+              <h4>Matriz A (SPD, mal condicionada)</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="a11_3" value="100" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a12_3" value="99" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a13_3" value="98" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a21_3" value="99" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a22_3" value="100" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a23_3" value="99" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="a31_3" value="98" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a32_3" value="99" step="any" />
+                  </td>
+                  <td>
+                    <input type="number" id="a33_3" value="100" step="any" />
+                  </td>
+                </tr>
+              </table>
+              <small style="color: #c0392b"
+                >κ(A) ≈ 10⁶ | El precondicionador de Jacobi ayuda</small
+              >
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+              "
+            >
+              ✖️
+            </div>
+            <div class="matrix-input-box">
+              <h4>Vector B</h4>
+              <table class="matrix-input-table">
+                <tr>
+                  <td>
+                    <input type="number" id="b1_3" value="10000" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b2_3" value="10000" step="any" />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="number" id="b3_3" value="10000" step="any" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="params-grid">
+            <div class="param-box">
+              <label><strong>X₀:</strong></label>
+              <div style="display: flex; gap: 0.5rem">
+                <input type="number" id="x01_3" value="0" step="any" />
+                <input type="number" id="x02_3" value="0" step="any" />
+                <input type="number" id="x03_3" value="0" step="any" />
+              </div>
+            </div>
+            <div class="param-box">
+              <label><strong>Tol:</strong></label>
+              <input
+                type="number"
+                id="tol_3"
+                value="1e-10"
+                step="any"
+                style="width: 120px"
+              />
+            </div>
+            <div class="param-box">
+              <label><strong>Máx Iter:</strong></label>
+              <input
+                type="number"
+                id="maxIter_3"
+                value="100"
+                step="1"
+                style="width: 100px"
+              />
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resolverCaso3()">
+              🎯 Ejecutar GC
+            </button>
+            <button class="btn btn-reset" onclick="resetCaso3()">
+              🔙 Restaurar
+            </button>
+          </div>
+          <div id="error3" class="error-msg"></div>
+        </div>
+
+        <div id="resultados3">
+          <h3>📊 Sistema</h3>
+          <div class="matrices-container">
+            <div class="matrix-box" style="border-color: #e74c3c">
+              <h4>Matriz A (SPD)</h4>
+              <div class="matrix-display" id="matrizA3"></div>
+            </div>
+            <div class="matrix-box" style="border-color: #e74c3c">
+              <h4>Vector B</h4>
+              <div class="matrix-display" id="matrizB3"></div>
+            </div>
+          </div>
+          <div id="condicion3"></div>
+          <div id="solucion3"></div>
+          <h3>📈 Convergencia con Precondicionador</h3>
+          <div id="plotConv3" class="plot-container"></div>
+          <h3>📋 Iteraciones</h3>
+          <div class="iteration-table-container">
+            <table class="iteration-table">
+              <thead>
+                <tr>
+                  <th>k</th>
+                  <th>x₁</th>
+                  <th>x₂</th>
+                  <th>x₃</th>
+                  <th>||rₖ||₂</th>
+                  <th>αₖ</th>
+                  <th>βₖ</th>
+                </tr>
+              </thead>
+              <tbody id="iterBody3"></tbody>
+            </table>
+          </div>
+          <div id="verificacion3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>
+        🎯 Proyecto Académico - Métodos Numéricos | Gradiente Conjugado
+        Precondicionado | Informática Industrial
+      </p>
+      <p>
+        Basado en: Suñagua, P. (2020). Método de Gradientes Conjugados
+        Precondicionado. Revista Boliviana de Matemática - UMSA.
+      </p>
+    </div>
+
+    <script src="script_gradiente.js"></script>
+  </body>
+</html>
